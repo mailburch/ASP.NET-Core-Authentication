@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;      // For [Authorize]
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace ASP.NET_Core_Authentication.Controllers // change namespace if needed
 {
-    // [Authorize(Policy = "readpolicy")]
+    [Authorize(Policy = "readpolicy")]
     public class RoleController : Controller
     {
         private readonly RoleManager<IdentityRole> _roleManager;
@@ -13,14 +15,14 @@ namespace ASP.NET_Core_Authentication.Controllers // change namespace if needed
             _roleManager = roleManager;
         }
 
-        // [Authorize(Policy = "readpolicy")]
+        [Authorize(Policy = "readpolicy")]
         public IActionResult Index()
         {
             var roles = _roleManager.Roles.ToList();
             return View(roles);
         }
 
-        //  [Authorize(Policy = "writepolicy")]
+        [Authorize(Policy = "writepolicy")]
         public IActionResult Create()
         {
             return View();
@@ -28,7 +30,7 @@ namespace ASP.NET_Core_Authentication.Controllers // change namespace if needed
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // [Authorize(Policy = "writepolicy")]
+        [Authorize(Policy = "writepolicy")]
         public async Task<IActionResult> Create(string roleName)
         {
             if (string.IsNullOrWhiteSpace(roleName))
